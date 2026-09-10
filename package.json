@@ -1,6 +1,6 @@
 {
   "name": "obsHomepages",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open a homepage note when clicking a folder.",
   "main": "main.js",
   "scripts": {
@@ -14,7 +14,7 @@
     "folder",
     "navigation"
   ],
-  "author": "Your Name",
+  "author": "Michael Collard",
   "license": "MIT",
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",

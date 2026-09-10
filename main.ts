@@ -30,12 +30,10 @@ export default class ObsHomepagesPlugin extends Plugin {
                 this.registerFolderClickListeners();
             })
         );
-        console.debug("obsHomepages Plugin loaded.");
     }
 
     onunload() {
         this.cleanUp();
-        console.debug("obsHomepages Plugin unloaded.");
     }
 
     cleanUp() {
@@ -65,7 +63,7 @@ export default class ObsHomepagesPlugin extends Plugin {
             }
             this.registerDomEvent(container, 'click', (evt: MouseEvent) => {
                 this.handleExplorerClick(evt).catch(( error ) => {
-                    console.debug( 'obsHomepages: Error handling folder click:', error );
+                    console.error( 'obsHomepages: Error handling folder click:', error );
                 });
             });
             container.classList.add('folder-homepage-hooked');
@@ -180,10 +178,6 @@ class FolderHomepageSettingTab extends PluginSettingTab {
     display(): void {
         const { containerEl } = this;
         containerEl.empty();
-
-        new Setting( containerEl )
-            .setName( 'obsHomepages settings' )
-            .setHeading();
 
         new Setting( containerEl )
             .setName('Homepage filenames')
