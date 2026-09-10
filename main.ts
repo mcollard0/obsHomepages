@@ -47,7 +47,8 @@ export default class ObsHomepagesPlugin extends Plugin {
     }
 
     async loadSettings() {
-        this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+        const loadedData = (await this.loadData()) as Partial<FolderHomepageSettings> | null;
+        this.settings = Object.assign({}, DEFAULT_SETTINGS, loadedData ?? {});
     }
 
     async saveSettings() {
@@ -93,7 +94,7 @@ export default class ObsHomepagesPlugin extends Plugin {
             await this.openHomepageForFolder(folderPath);
         } finally {
             // Debounce release of the lock
-            setTimeout(() => {
+            window.setTimeout(() => {
                 this.clickLock = false;
             }, 300);
         }

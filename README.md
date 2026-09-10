@@ -1,4 +1,4 @@
-# Folder Homepage for Obsidian
+# Folder Homepage
 
 This plugin improves navigation in Obsidian by treating folders like notes. When you click a folder title in the File Explorer, it automatically opens a "homepage" note for that folder.
 
